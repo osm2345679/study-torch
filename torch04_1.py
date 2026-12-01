@@ -45,6 +45,7 @@ criterion = nn.MSELoss()
 optimizer = optim.SGD(model.parameters(), lr=0.01)
 
 def train(model, criterion, optimizer, x, y):
+    # model.train() # 디폴트라 뭐 안했으면 입력 안해도 됨.
     optimizer.zero_grad()
 
     hypothesis = model(x)
@@ -60,12 +61,27 @@ def train(model, criterion, optimizer, x, y):
 epochs = 100
 for epoch in range(1, epochs+1):
     loss = train(model, criterion, optimizer, x, y)
-    print(f"epoch: {epoch}, loss: {loss}")
+    # print(f"epoch: {epoch}, loss: {loss}")
+
+#4. 평가, 예측
+# loss = model.evalutate(x, y)
+def evaluate(model, criterion, x, y):
+    model.eval()    # 평가 모드
+
+    with torch.no_grad():
+        y_predict = model(x)
+        loss2 = criterion(y_predict, y)
+
+    return loss2.item()
+
+last_loss = evaluate(model, criterion, x, y)
+print("최종 loss :", last_loss)
+
+result = model(torch.Tensor([[4]]))
+print("4의 예측값 :", result)
+print("4의 예측값 :", result.item())    # item 붙여줘야 텐서에서 스칼라값만 가져옴.
 
 # Results
-# epoch: 1, loss: 0.27015331387519836
-# epoch: 2, loss: 0.22072796523571014
-# epoch: 3, loss: 0.1816253513097763
-# ...
-# epoch: 99, loss: 0.021897688508033752
-# epoch: 100, loss: 0.021792545914649963
+# 최종 loss : 0.0006961815524846315
+# 4의 예측값 : tensor([[3.9470]], grad_fn=<AddmmBackward0>)
+# 4의 예측값 : 3.9470245838165283
