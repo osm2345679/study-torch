@@ -1,3 +1,4 @@
+# study 9-1 데이터 카피
 # 8-3 카피
 
 import torch

@@ -1,3 +1,4 @@
+# study 8-4 카피
 # 7 카피
 
 import torch
